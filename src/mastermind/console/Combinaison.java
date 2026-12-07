@@ -15,6 +15,7 @@ public class Combinaison {
     public static final int TAILLE = 4;
      
     public static boolean estValide(String texte) { 
+        texte = normaliser(texte);
         if (texte.length()!= TAILLE) {
             return false;
         }
@@ -25,6 +26,15 @@ public class Combinaison {
         }
     }
         return true;
+    }
+    public static String normaliser(String texte) {
+        if (texte == null) {
+            return "";
+        }
+
+        String resultat = texte.replaceAll("\\s+", "").toUpperCase();
+
+        return resultat;
     }
      
     
