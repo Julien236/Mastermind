@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package mastermind.console;
-
+import java.util.Random;
 
 /**
  *
@@ -36,6 +36,13 @@ public class Combinaison {
 
         return resultat;
     }
-     
+public static Combinaison tirerSecret(Random random) {
+    String code = "";
+    for (int i = 0; i < 4; i++) {
+        int indice = random.nextInt(COULEURS.length());
+        code += COULEURS.charAt(indice);
+    }
+    return new Combinaison();
+}     
     
 }
