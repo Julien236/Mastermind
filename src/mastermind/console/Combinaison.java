@@ -4,6 +4,7 @@
  */
 package mastermind.console;
 
+
 /**
  *
  * @author julie
@@ -11,5 +12,6 @@ package mastermind.console;
 public class Combinaison {
      public static final String COULEURS =
 "RBVJOM";
+     
     
 }
