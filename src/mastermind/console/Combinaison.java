@@ -9,5 +9,7 @@ package mastermind.console;
  * @author julie
  */
 public class Combinaison {
+     public static final String COULEURS =
+"RBVJOM";
     
 }
