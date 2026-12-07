@@ -12,6 +12,7 @@ package mastermind.console;
 public class Combinaison {
      public static final String COULEURS =
 "RBVJOM";
+     public static final int TAILLE = 4;
      
     
 }
