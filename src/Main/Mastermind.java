@@ -23,6 +23,12 @@ public class Mastermind {
         System.out.println(Combinaison.COULEURS.indexOf("X"));
 
         // TODO code application logic here
-    }
     
-}
+    System.out.println(Combinaison.estValide("r b r v"));
+        System.out.println(Combinaison.estValide("RRRR"));
+        System.out.println(Combinaison.estValide("RBR"));
+        System.out.println(Combinaison.estValide("RBRVX"));
+        System.out.println(Combinaison.estValide("R?RV"));
+        System.out.println(Combinaison.estValide(""));
+    
+}}
