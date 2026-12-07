@@ -12,7 +12,13 @@ package mastermind.console;
 public class Combinaison {
      public static final String COULEURS =
 "RBVJOM";
-     public static final int TAILLE = 4;
+    public static final int TAILLE = 4;
+     
+    public static boolean estValide(String texte) { 
+        if (texte.length()!= TAILLE) {
+            return false;
+        }
+        return true;
      
     
-}
+}}
