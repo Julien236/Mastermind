@@ -9,5 +9,5 @@ package mastermind.modele;
  * @author julie
  */
 public class Evaluateur {
-    
+      
 }

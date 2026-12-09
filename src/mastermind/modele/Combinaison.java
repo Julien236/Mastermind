@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package mastermind.console;
+package mastermind.modele;
 
 import java.util.Random;
 
@@ -57,7 +57,7 @@ public class Combinaison {
         return true;
     }
 
-    public static Combinaison tirerSecret(Random random) {
+    public static Combinaison tirer(Random random) {
         String code = "";
         for (int i = 0; i < TAILLE; i++) {
             int indice = random.nextInt(COULEURS.length());

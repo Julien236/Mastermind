@@ -4,8 +4,10 @@
  */
 package Main;
 
-import mastermind.console.Combinaison;
+import mastermind.modele.Combinaison;
 import java.util.Random;
+import mastermind.modele.Evaluateur;
+import mastermind.modele.Resultat;
 
 /**
  *
@@ -35,10 +37,12 @@ public class Mastermind {
         
         Random r1 = new Random(12);
         Random r2 = new Random(12);
-        Combinaison t1 = Combinaison.tirerSecret(r1);
-        Combinaison t2 = Combinaison.tirerSecret(r2);
+        Combinaison t1 = Combinaison.tirer(r1);
+        Combinaison t2 = Combinaison.tirer(r2);
         System.out.println(t1.getCode().equals(t2.getCode()) + " / "
                          + Combinaison.estValide(t1.getCode()));
+        
+    
 
 }
 }
