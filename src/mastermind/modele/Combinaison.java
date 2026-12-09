@@ -68,5 +68,7 @@ public class Combinaison {
     public String getCode() {
     return code;
 }
-
+public String couleurA(int position) {
+    return code.substring(position, position + 1);
+}
 }

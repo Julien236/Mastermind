@@ -2,7 +2,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-
+import mastermind.modele.Resultat;
+import mastermind.modele.Evaluateur;
 import mastermind.modele.Combinaison;
 import java.util.Random;
 
@@ -38,6 +39,13 @@ public class Verification {
         Combinaison t2 = Combinaison.tirer(r2);
         System.out.println(t1.getCode().equals(t2.getCode()) + " / "
                          + Combinaison.estValide(t1.getCode()));
+        Combinaison secret = new Combinaison("RBRV");
+        Combinaison proposition = new Combinaison("BRRR");
+
+        Resultat resultat = Evaluateur.evaluer(secret, proposition);
+
+        System.out.println("Bien placés : " + resultat.getBienPlaces());
+        System.out.println("Mal placés : " + resultat.getMalPlaces());
 
 }
         
