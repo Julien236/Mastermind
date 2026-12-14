@@ -51,10 +51,36 @@ System.out.println("Bien places : "
 System.out.println("Mal places : "
         + resultat.getMalPlaces());
 
+// Test : un seul bleu disponible
+tester("RBVJ", "BBOO");
+tester("RBVJ", "OBOO");
+
+// Test : tous présents, tous déplacés
+tester("RBRV", "BRVR");
+
+
+
 }
+ public static void tester(String secretCode, String propositionCode) {
+
+    Combinaison secret = new Combinaison(secretCode);
+    Combinaison proposition = new Combinaison(propositionCode);
+
+    Resultat resultat = Evaluateur.evaluer(secret, proposition);
+
+    System.out.println("Secret : " + secretCode
+            + " | Proposition : " + propositionCode);
+
+    System.out.println("BP : " + resultat.getBienPlaces()
+            + " | MP : " + resultat.getMalPlaces());
+
+    System.out.println("-----------------------------");
+}
+  }
+
         
-        
+ 
       
-    }
+    
     
 
