@@ -9,6 +9,9 @@ import mastermind.modele.Combinaison;
 import mastermind.modele.Essai;
 import mastermind.modele.Evaluateur;
 import mastermind.modele.Resultat;
+import mastermind.modele.*;
+import java.util.Scanner;
+import java.util.Random;
 /**
  *
  * @author julie
@@ -19,27 +22,66 @@ public class MainConsole {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-               Combinaison secret = new Combinaison("RBRV");
-        String[] codes = {"JJOO", "RRRR", "BRRR"};
 
-        ArrayList<Essai> historique = new ArrayList<>();
-        for (String code : codes) {
-            Combinaison proposition = new Combinaison(code);
-            Resultat resultat = Evaluateur.evaluer(secret, proposition);
-            historique.add(new Essai(proposition, resultat));
+    // Choisir le secret
+    boolean demo = args.length > 0 && "-demo".equals(args[0]);
+
+    Combinaison secret;
+
+    if (demo) {
+        secret = new Combinaison("RBRV");
+    } else {
+        secret = Combinaison.tirer(new Random());
+    }
+
+    // Créer la partie et le Scanner
+    Partie partie = new Partie(secret);
+    Scanner scanner = new Scanner(System.in);
+
+    // Boucle principale du jeu
+    while (true) {
+
+        // Afficher le plateau
+        afficherPlateau(partie);
+
+        System.out.println("\nEssais utilisés : "
+                + partie.getNombreEssais() + "/10");
+
+        // Vérifier si la partie est terminée
+        if (partie.estTerminee()) {
+
+            if ("gagnee".equals(partie.getEtat())) {
+                System.out.println("Bravo, vous avez gagné !");
+            } else {
+                System.out.println("Vous avez perdu !");
+            }
+
+            System.out.println("Secret : "
+                    + partie.getSecretRevele());
+
+            break;
         }
 
-        Essai deuxieme = historique.get(1);
-        System.out.println(deuxieme.getProposition().getCode() + " / "
-                + deuxieme.getResultat().getBienPlaces() + " / "
-                + deuxieme.getResultat().getMalPlaces());
-        System.out.println();
+        // Demander une proposition
+        System.out.println("Couleurs disponibles : R B V J O M");
+        System.out.print("Entrez quatre couleurs : ");
 
-        System.out.println("Essai   Proposition   BP MP");
-        for (int i = 0; i < 10; i++) {
-            afficherLigne(i + 1, i < historique.size() ? historique.get(i) : null);
+        if (!scanner.hasNextLine()) {
+            break;
+        }
+
+        String saisie = scanner.nextLine();
+
+        // Envoyer la proposition à Partie
+        if (!partie.proposer(saisie)) {
+            System.out.println(
+                "Saisie invalide ! Entrez quatre couleurs parmi R, B, V, J, O, M."
+            );
         }
     }
+
+    scanner.close();
+}
         static void afficherLigne(int numero, Essai essai) {
         StringBuilder sb = new StringBuilder();
         sb.append(String.format("%5d   ", numero));
@@ -54,4 +96,19 @@ public class MainConsole {
         sb.append(String.format("  %2s %2s", bp, mp));
         System.out.println(sb);
     }
+       
+public static void afficherPlateau(Partie partie) {
+
+    System.out.println("Essai   Proposition   BP MP");
+
+    for (int i = 0; i < 10; i++) {
+
+        if (i < partie.getNombreEssais()) {
+            afficherLigne(i + 1, partie.getEssai(i));
+        } else {
+            afficherLigne(i + 1, null);
+        }
+    }
+}
+ 
 }
