@@ -39,13 +39,17 @@ public class Verification {
         Combinaison t2 = Combinaison.tirer(r2);
         System.out.println(t1.getCode().equals(t2.getCode()) + " / "
                          + Combinaison.estValide(t1.getCode()));
+        
         Combinaison secret = new Combinaison("RBRV");
-        Combinaison proposition = new Combinaison("BRRR");
+Combinaison proposition = new Combinaison("BRRR");
 
-        Resultat resultat = Evaluateur.evaluer(secret, proposition);
+Resultat resultat = Evaluateur.evaluer(secret, proposition);
 
-        System.out.println("Bien placés : " + resultat.getBienPlaces());
-        System.out.println("Mal placés : " + resultat.getMalPlaces());
+System.out.println("Bien places : "
+        + resultat.getBienPlaces());
+
+System.out.println("Mal places : "
+        + resultat.getMalPlaces());
 
 }
         
