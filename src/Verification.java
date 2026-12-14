@@ -58,6 +58,18 @@ tester("RBVJ", "OBOO");
 // Test : tous présents, tous déplacés
 tester("RBRV", "BRVR");
 
+// Test : une réponse impossible
+
+// 3 bien placés et une dernière couleur différente
+tester("RBRV", "RBRJ");
+
+// 4 bien placés
+tester("RBRV", "RBRV");
+// Il est impossible d'obtenir 3 BP et 1 MP.
+// Après 3 BP, il ne reste qu'une position.
+// Si les couleurs sont identiques : 4 BP.
+// Si elles sont différentes : 3 BP et 0 MP.
+
 
 
 }
