@@ -33,11 +33,6 @@ public class Evaluateur {
                 resteProposition[indiceP]++;
             }
         }
-System.out.println("BP = " + bienPlaces);
-System.out.println("Secret restant : "
-        + java.util.Arrays.toString(resteSecret));
-System.out.println("Proposition restante : "
-        + java.util.Arrays.toString(resteProposition));
         // Deuxième passage : chercher les mal placés
         for (int i = 0; i < 6; i++) {
             malPlaces += Math.min(resteSecret[i], resteProposition[i]);
