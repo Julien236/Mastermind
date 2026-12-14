@@ -17,7 +17,6 @@ public class Evaluateur {
         int[] resteSecret = new int[6];
         int[] resteProposition = new int[6];
 
-        // Premier passage : chercher les bien placés
         for (int i = 0; i < 4; i++) {
 
             String s = secret.couleurA(i);
@@ -33,11 +32,18 @@ public class Evaluateur {
                 resteProposition[indiceP]++;
             }
         }
-        // Deuxième passage : chercher les mal placés
-        for (int i = 0; i < 6; i++) {
-            malPlaces += Math.min(resteSecret[i], resteProposition[i]);
+         for (int c = 0; c < 6; c++) {
+            int nbSecret = resteSecret[c];
+            int nbProposition = resteProposition[c];
+
+            // on ajoute le plus petit des deux nombres
+            if (nbSecret < nbProposition) {
+                malPlaces = malPlaces + nbSecret;
+            } else {
+                malPlaces = malPlaces + nbProposition;
+            }
         }
 
         return new Resultat(bienPlaces, malPlaces);
-}
+    }
 }
